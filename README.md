@@ -1,65 +1,65 @@
-## Manfil - ⚡️ Blazing Fast Terminal File Manager
+## Manfil - ⚡️ Pengelola File Terminal yang Sangat Cepat
 
-<img src="assets/logo.png" alt="Manfil logo" width="120" align="right" />
+<img src="assets/logo.png" alt="Manfil logo" width="120" />
 
-Manfil (means "duck") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.
+Manfil adalah pengelola file terminal yang ditulis dalam Rust, berdasarkan I/O asinkron non-blokir. Tujuannya adalah untuk menyediakan pengalaman manajemen file yang efisien, ramah pengguna, dan dapat disesuaikan.
 
-- 🚀 **Full Asynchronous Support**: All I/O operations are asynchronous, CPU tasks are spread across multiple threads, making the most of available resources.
-- 💪 **Powerful Async Task Scheduling and Management**: Provides real-time progress updates, task cancellation, and internal task priority assignment.
-- 🖼️ **Built-in Support for Multiple Image Protocols**: Also integrated with Überzug++ and Chafa, covering almost all terminals.
-- 🌟 **Built-in Code Highlighting and Image Decoding**: Combined with the pre-loading mechanism, greatly accelerates image and normal file loading.
-- 🔌 **Concurrent Plugin System**: UI plugins (rewriting most of the UI), functional plugins, custom previewer/preloader/spotter/fetcher; Just some pieces of Lua.
-- ☁️ **Virtual Filesystem**: Remote file management, custom VFS provider, custom search engines.
-- 📡 **Data Distribution Service**: Built on a client-server architecture (no additional server process required), integrated with a Lua-based publish-subscribe model, achieving cross-instance communication and state persistence.
-- 📦 **Package Manager**: Install plugins and themes with one command, keeping them up-to-date, or pin them to a specific version.
-- 🧰 Integration with ripgrep, fd, fzf, zoxide, [Rclone](https://github.com/takebox/plugins/tree/main/rclone.manfil)
-- 💫 Vim-like input/pick/confirm/which/notify component, auto-completion for cd paths
-- 🏷️ Multi-Tab Support, Cross-directory selection, Scrollable Preview (for videos, PDFs, archives, code, directories, etc.)
-- 🔄 Bulk Rename/Create, Archive Extraction, [Compress Files](https://github.com/takebox/plugins/tree/main/compress.manfil), Visual Mode, File Chooser, [Git Integration](https://github.com/takebox/plugins/tree/main/git.manfil), [Mount Manager](https://github.com/takebox/plugins/tree/main/mount.manfil)
-- 🎨 Theme System, Mouse Support, [Drag and Drop](https://takebox.github.io/docs/dnd), Trash Bin, Custom Layouts, CSI u, OSC 52, CSI 2031
-- ... and more!
+- 🚀 **Dukungan Asinkron Penuh**: Semua operasi I/O bersifat asinkron, tugas CPU dibagi ke beberapa thread, memaksimalkan sumber daya yang tersedia.
+- 💪 **Penjadwalan dan Manajemen Tugas Asinkron yang Canggih**: Pembaruan progres real-time, pembatalan tugas, dan penugasan prioritas internal tugas.
+- 🖼️ **Dukungan Bawaan untuk Beberapa Protokol Gambar**: Juga terintegrasi dengan Überzug++ dan Chafa, mencakup hampir semua terminal.
+- 🌟 **Sorotan Kode dan Dekode Gambar Bawaan**: Di kombinasikan dengan mekanisme pre-loading, sangat mempercepat pemuatan gambar dan file normal.
+- 🔌 **Sistem Plugin Konkuren**: Plugin UI (menulis ulang sebagian besar UI), plugin fungsional, custom previewer/preloader/spotter/fetcher; Hanya beberapa potongan Lua.
+- ☁️ **Sistem File Virtual**: Pengelolaan file jarak jauh, custom VFS provider, custom search engine.
+- 📡 **Layanan Distribusi Data**: Dibangun pada arsitektur client-server (tidak diperlukan proses server tambahan), terintegrasi dengan model publish-subscribe berbasis Lua, mencapai komunikasi lintas-instance dan persistensi state.
+- 📦 **Manajer Paket**: Install plugin dan tema dengan satu perintah, menjaga agar up-to-date, atau pin ke versi tertentu.
+- 🧰 Integrasi dengan ripgrep, fd, fzf, zoxide, [Rclone](https://github.com/takebox/plugins/tree/main/rclone.manfil)
+- 💫 Komponen input/pick/confirm/which/notify mirip Vim, auto-completion untuk cd paths.
+- 🏷️ Dukungan Multi-Tab, Pilihan Lintas Direktori, Preview yang dapat Discroll (untuk video, PDF, arsip, kode, direktori, dll.)
+- 🔄 Pembuatan/Penggandaan Massal, Ekstraksi Arsip, [Kompresi File](https://github.com/takebox/plugins/tree/main/compress.manfil), Mode Visual, Pemilih File, [Integrasi Git](https://github.com/takebox/plugins/tree/main/git.manfil), [Manajer Mount](https://github.com/takebox/plugins/tree/main/mount.manfil)
+- 🎨 **Sistem Tema, Dukungan Mouse, [Drag and Drop](https://takebox.github.io/docs/dnd), Tong Sampah, Layout Kustom, CSI u, OSC 52, CSI 2031**
+- ... dan banyak lagi!
 
-## Project status
+## Status Proyek
 
-Public beta, can be used as a daily driver.
+Beta publik, dapat digunakan sebagai harian.
 
-Manfil is currently in heavy development, expect breaking changes.
+Manfil sedang dalam pengembangan intens, harapkan perubahan yang merusak kompatibilitas.
 
-## Documentation
+## Dokumentasi
 
-- Usage: https://takebox.github.io/docs/installation
-- Features: https://takebox.github.io/features
+- Penggunaan: https://takebox.github.io/docs/installation
+- Fitur: https://takebox.github.io/features
 
-## Discussion
+## Diskusi
 
-- Discord Server (English mainly): https://discord.gg/qfADduSdJu
-- Telegram Group (Chinese mainly): https://t.me/manfil_rs
+- Server Discord (utama bahasa Inggris): https://discord.gg/qfADduSdJu
+- Grup Telegram (utama bahasa Mandarin): https://t.me/manfil_rs
 
-## Image Preview
+## Pratinjau Gambar
 
-| Platform                                                                     | Protocol                               | Support                                |
+| Platform                                                                     | Protokol                               | Dukungan                                |
 | ---------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------- |
-| [kitty](https://github.com/kovidgoyal/kitty) (>= 0.28.0)                     | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-| [iTerm2](https://iterm2.com)                                                 | [Inline images protocol][iip]          | ✅ Built-in                            |
-| [WezTerm](https://github.com/wez/wezterm)                                    | [Inline images protocol][iip]          | ✅ Built-in                            |
-| [Konsole](https://invent.kde.org/utilities/konsole)                          | [Kitty old protocol][kgp-old]          | ✅ Built-in                            |
-| [foot](https://codeberg.org/dnkl/foot)                                       | [Sixel graphics format][sixel]         | ✅ Built-in                            |
-| [Ghostty](https://github.com/ghostty-org/ghostty)                            | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-| [Windows Terminal](https://github.com/microsoft/terminal) (>= v1.22.10352.0) | [Sixel graphics format][sixel]         | ✅ Built-in                            |
-| [st-graphics](https://github.com/sergei-grechanik/st-graphics)               | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-| [Warp](https://www.warp.dev) (macOS/Linux only)                              | [Inline images protocol][iip]          | ✅ Built-in                            |
-| [Rex](https://www.superlogical.com/rex)                                      | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-| [Tabby](https://github.com/Eugeny/tabby)                                     | [Inline images protocol][iip]          | ✅ Built-in                            |
-| [VSCode](https://github.com/microsoft/vscode)                                | [Inline images protocol][iip]          | ✅ Built-in                            |
-| [Rio](https://github.com/raphamorim/rio) (>= 0.3.9)                          | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-| [Black Box](https://gitlab.gnome.org/raggesilver/blackbox)                   | [Sixel graphics format][sixel]         | ✅ Built-in                            |
-| [Bobcat](https://github.com/ismail-yilmaz/Bobcat)                            | [Inline images protocol][iip]          | ✅ Built-in                            |
-| X11 / Wayland                                                                | Window system protocol                 | ☑️ [Überzug++][ueberzug] required      |
-| Fallback                                                                     | [ASCII art (Unicode block)][ascii-art] | ☑️ [Chafa][chafa] required (>= 1.16.0) |
+| [kitty](https://github.com/kovidgoyal/kitty) (>= 0.28.0)                     | [Kitty unicode placeholders][kgp]      | ✅ Bawaan                            |
+| [iTerm2](https://iterm2.com)                                                 | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| [WezTerm](https://github.com/wez/wezterm)                                    | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| [Konsole](https://invent.kde.org/utilities/konsole)                          | [Protokol kitty lama][kgp-old]          | ✅ Bawaan                            |
+| [foot](https://codeberg.org/dnkl/foot)                                       | [Format grafik Sixel][sixel]         | ✅ Bawaan                            |
+| [Ghostty](https://github.com/ghostty-org/ghostty)                            | [Kitty unicode placeholders][kgp]      | ✅ Bawaan                            |
+| [Windows Terminal](https://github.com/microsoft/terminal) (>= v1.22.10352.0) | [Format grafik Sixel][sixel]         | ✅ Bawaan                            |
+| [st-graphics](https://github.com/sergei-grechanik/st-graphics)               | [Kitty unicode placeholders][kgp]      | ✅ Bawaan                            |
+| [Warp](https://www.warp.dev) (hanya macOS/Linux)                              | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| [Rex](https://www.superlogical.com/rex)                                      | [Kitty unicode placeholders][kgp]      | ✅ Bawaan                            |
+| [Tabby](https://github.com/Eugeny/tabby)                                     | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| [VSCode](https://github.com/microsoft/vscode)                                | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| [Rio](https://github.com/raphamorim/rio) (>= 0.3.9)                          | [Kitty unicode placeholders][kgp]      | ✅ Bawaan                            |
+| [Black Box](https://gitlab.gnome.org/raggesilver/blackbox)                   | [Format grafik Sixel][sixel]         | ✅ Bawaan                            |
+| [Bobcat](https://github.com/ismail-yilmaz/Bobcat)                            | [Protokol gambar inline][iip]          | ✅ Bawaan                            |
+| X11 / Wayland                                                                | Protokol sistem jendela                 | ☑️ [Überzug++][ueberzug] diperlukan      |
+| Fallback                                                                     | [Seni ASCII (blok Unicode)][ascii-art] | ☑️ [Chafa][chafa] diperlukan (>= 1.16.0) |
 
-See https://takebox.github.io/docs/image-preview for details.
+Lihat https://takebox.github.io/docs/image-preview untuk detailnya.
 
-<!-- Protocols -->
+<!-- Protokol -->
 
 [kgp]: https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders
 [kgp-old]: https://github.com/takebox/manfil/blob/main/manfil-adapter/src/drivers/kgp_old.rs
@@ -67,11 +67,11 @@ See https://takebox.github.io/docs/image-preview for details.
 [sixel]: https://www.vt100.net/docs/vt3xx-gp/chapter14.html
 [ascii-art]: https://en.wikipedia.org/wiki/ASCII_art
 
-<!-- Dependencies -->
+<!-- Dependensi -->
 
 [ueberzug]: https://github.com/jstkdng/ueberzugpp
 [chafa]: https://hpjansson.org/chafa/
 
-## License
+## Lisensi
 
-Manfil is MIT-licensed. For more information check the [LICENSE](LICENSE) file.
+Manfil berlisensi MIT. Untuk informasi lebih lanjut, lihat file [LICENSE](LICENSE).
