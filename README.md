@@ -1,18 +1,8 @@
-<div align="center">
-	<sup>Special thanks to:</sup><br>
-
-| <a href="https://go.warp.dev/manfil" target="_blank"><img alt="Warp sponsorship" width=350 src="https://github.com/warpdotdev/brand-assets/blob/main/Github/Sponsor/Warp-Github-LG-02.png"><br><b>Warp, built for coding with multiple AI agents</b><br><sup>Available for macOS, Linux and Windows</sup></a> |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-
-</div>
-
 ## Manfil - ⚡️ Blazing Fast Terminal File Manager
 
 <img src="assets/logo.png" alt="Manfil logo" width="120" align="right" />
 
 Manfil (means "duck") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.
-
-💡 A new article explaining its internal workings: [Why is Manfil Fast?](https://takebox.github.io/blog/why-is-manfil-fast)
 
 - 🚀 **Full Asynchronous Support**: All I/O operations are asynchronous, CPU tasks are spread across multiple threads, making the most of available resources.
 - 💪 **Powerful Async Task Scheduling and Management**: Provides real-time progress updates, task cancellation, and internal task priority assignment.
