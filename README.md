@@ -8,6 +8,8 @@
 
 ## Manfil - ⚡️ Blazing Fast Terminal File Manager
 
+<img src="assets/logo.png" alt="Manfil logo" width="120" align="right" />
+
 Manfil (means "duck") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.
 
 💡 A new article explaining its internal workings: [Why is Manfil Fast?](https://takebox.github.io/blog/why-is-manfil-fast)
@@ -26,8 +28,6 @@ Manfil (means "duck") is a terminal file manager written in Rust, based on non-b
 - 🔄 Bulk Rename/Create, Archive Extraction, [Compress Files](https://github.com/takebox/plugins/tree/main/compress.manfil), Visual Mode, File Chooser, [Git Integration](https://github.com/takebox/plugins/tree/main/git.manfil), [Mount Manager](https://github.com/takebox/plugins/tree/main/mount.manfil)
 - 🎨 Theme System, Mouse Support, [Drag and Drop](https://takebox.github.io/docs/dnd), Trash Bin, Custom Layouts, CSI u, OSC 52, CSI 2031
 - ... and more!
-
-https://github.com/takebox/manfil/assets/17523360/92ff23fa-0cd5-4f04-b387-894c12265cc7
 
 ## Project status
 
