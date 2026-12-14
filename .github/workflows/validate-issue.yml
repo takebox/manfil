@@ -11,4 +11,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: yazi-rs/.github/.github/workflows/validate-issue.yml@main
+    uses: takebox/.github/.github/workflows/validate-issue.yml@main

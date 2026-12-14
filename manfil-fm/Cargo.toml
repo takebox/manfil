@@ -1,0 +1,72 @@
+[package]
+name                   = "manfil-fm"
+description            = "Manfil file manager"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default      = [ "vendored-lua" ]
+vendored-lua = [ "mlua/vendored" ]
+
+[dependencies]
+manfil-actor     = { path = "../manfil-actor", version = "26.9.1" }
+manfil-adapter   = { path = "../manfil-adapter", version = "26.9.1" }
+manfil-binding   = { path = "../manfil-binding", version = "26.9.1" }
+manfil-boot      = { path = "../manfil-boot", version = "26.9.1" }
+manfil-config    = { path = "../manfil-config", version = "26.9.1" }
+manfil-core      = { path = "../manfil-core", version = "26.9.1" }
+manfil-dds       = { path = "../manfil-dds", version = "26.9.1" }
+manfil-emulator  = { path = "../manfil-emulator", version = "26.9.1" }
+manfil-ffi       = { path = "../manfil-ffi", version = "26.9.1" }
+manfil-fs        = { path = "../manfil-fs", version = "26.9.1" }
+manfil-headless  = { path = "../manfil-headless", version = "26.9.1" }
+manfil-macro     = { path = "../manfil-macro", version = "26.9.1" }
+manfil-plugin    = { path = "../manfil-plugin", version = "26.9.1" }
+manfil-proxy     = { path = "../manfil-proxy", version = "26.9.1" }
+manfil-scheduler = { path = "../manfil-scheduler", version = "26.9.1" }
+manfil-shared    = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim      = { path = "../manfil-shim", version = "26.9.1" }
+manfil-term      = { path = "../manfil-term", version = "26.9.1" }
+manfil-tty       = { path = "../manfil-tty", version = "26.9.1" }
+manfil-tui       = { path = "../manfil-tui", version = "26.9.1" }
+manfil-vfs       = { path = "../manfil-vfs", version = "26.9.1" }
+manfil-version   = { path = "../manfil-version", version = "26.9.1" }
+manfil-watcher   = { path = "../manfil-watcher", version = "26.9.1" }
+manfil-widgets   = { path = "../manfil-widgets", version = "26.9.1" }
+
+# External dependencies
+anyhow             = { workspace = true }
+clap               = { workspace = true }
+clap_complete      = { workspace = true }
+log                = { workspace = true }
+mlua               = { workspace = true }
+teli-core       = { workspace = true }
+teli-widgets    = { workspace = true }
+tokio              = { workspace = true }
+tokio-stream       = { workspace = true }
+tracing            = { workspace = true }
+tracing-appender   = "0.2.5"
+tracing-subscriber = { version = "0.3.23", features = [ "env-filter" ] }
+
+[target."cfg(unix)".dependencies]
+rustix            = { workspace = true }
+signal-hook-tokio = { version = "0.4.0", features = [ "futures-v0_3" ] }
+
+[target.'cfg(all(not(target_os = "macos"), not(target_os = "windows")))'.dependencies]
+tikv-jemallocator = "0.8.0"
+
+[[bin]]
+name = "manfil"
+path = "src/main.rs"
+
+[package.metadata.binstall]
+pkg-url = "{repo}/releases/download/v{version}/manfil-{target}{archive-suffix}"
+bin-dir = "manfil-{target}/{bin}{binary-ext}"

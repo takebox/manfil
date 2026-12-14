@@ -37,7 +37,7 @@
       in
       {
         packages = {
-          yazi-unwrapped = pkgs.callPackage ./nix/yazi-unwrapped.nix {
+          manfil-unwrapped = pkgs.callPackage ./nix/manfil-unwrapped.nix {
             inherit
               version
               rev
@@ -45,16 +45,16 @@
               rustPlatform
               ;
           };
-          yazi = pkgs.callPackage ./nix/yazi.nix {
-            inherit (self.packages.${system}) yazi-unwrapped;
+          manfil = pkgs.callPackage ./nix/manfil.nix {
+            inherit (self.packages.${system}) manfil-unwrapped;
           };
-          default = self.packages.${system}.yazi;
+          default = self.packages.${system}.manfil;
         };
 
         devShells = {
           default = pkgs.callPackage ./nix/shell.nix {
             inherit toolchain;
-            inherit (self.packages.${system}) yazi yazi-unwrapped;
+            inherit (self.packages.${system}) manfil manfil-unwrapped;
           };
         };
 
@@ -63,9 +63,9 @@
     )
     // {
       overlays = {
-        default = self.overlays.yazi;
-        yazi = _: prev: {
-          inherit (self.packages.${prev.stdenv.system}) yazi yazi-unwrapped;
+        default = self.overlays.manfil;
+        manfil = _: prev: {
+          inherit (self.packages.${prev.stdenv.system}) manfil manfil-unwrapped;
         };
       };
     };

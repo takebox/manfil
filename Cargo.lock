@@ -388,9 +388,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.13.0"
+version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -534,6 +534,21 @@ checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
 dependencies = [
  "bytes",
  "memchr",
+]
+
+[[package]]
+name = "compact_str"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9dfdd1c2274d9aa354115b09dc9a901d6c5576818cdf70d14cae2bdb47df00ab"
+dependencies = [
+ "castaway",
+ "cfg-if",
+ "itoa",
+ "rustversion",
+ "ryu",
+ "serde",
+ "static_assertions",
 ]
 
 [[package]]
@@ -1029,9 +1044,9 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.17"
+version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "flate2"
@@ -1529,7 +1544,7 @@ dependencies = [
  "exr",
  "gif",
  "image-webp",
- "moxcms 0.8.1",
+ "moxcms 0.8.2",
  "num-traits",
  "png",
  "qoi",
@@ -1561,9 +1576,9 @@ dependencies = [
 
 [[package]]
 name = "indexmap"
-version = "2.14.2"
+version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
 dependencies = [
  "equivalent",
  "hashbrown 0.17.2",
@@ -1997,6 +2012,794 @@ dependencies = [
 ]
 
 [[package]]
+name = "manfil-actor"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "either",
+ "foldhash",
+ "futures",
+ "hashbrown 0.17.2",
+ "inventory",
+ "libc",
+ "manfil-binding",
+ "manfil-boot",
+ "manfil-config",
+ "manfil-core",
+ "manfil-dds",
+ "manfil-emulator",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-parser",
+ "manfil-plugin",
+ "manfil-proxy",
+ "manfil-runner",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-tui",
+ "manfil-vfs",
+ "manfil-watcher",
+ "manfil-widgets",
+ "mlua",
+ "paste",
+ "teli-core",
+ "tokio",
+ "tokio-stream",
+]
+
+[[package]]
+name = "manfil-adapter"
+version = "26.9.1"
+dependencies = [
+ "ansi-to-tui",
+ "anyhow",
+ "base64",
+ "image",
+ "inventory",
+ "manfil-config",
+ "manfil-emulator",
+ "manfil-ffi",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-tty",
+ "manfil-widgets",
+ "moxcms 0.9.3",
+ "palette",
+ "quantette",
+ "strum 0.28.0",
+ "teli-core",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-binding"
+version = "26.9.1"
+dependencies = [
+ "ansi-to-tui",
+ "anyhow",
+ "arc-swap",
+ "chrono",
+ "form_urlencoded",
+ "futures",
+ "hashbrown 0.17.2",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "image",
+ "inventory",
+ "manfil-codegen",
+ "manfil-ffi",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "mlua",
+ "parking_lot 0.13.0",
+ "percent-encoding",
+ "ratatui-core",
+ "reqwest",
+ "rustix",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "teli-core",
+ "teli-widgets",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-stream",
+ "tokio-util",
+ "unicode-width",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-boot"
+version = "26.9.1"
+dependencies = [
+ "clap",
+ "hashbrown 0.17.2",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+]
+
+[[package]]
+name = "manfil-build"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "manfil-macro",
+ "manfil-tty",
+]
+
+[[package]]
+name = "manfil-cli"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "clap",
+ "clap_complete",
+ "hashbrown 0.17.2",
+ "manfil-adapter",
+ "manfil-boot",
+ "manfil-config",
+ "manfil-dds",
+ "manfil-emulator",
+ "manfil-fs",
+ "manfil-headless",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-version",
+ "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+ "toml",
+ "twox-hash",
+]
+
+[[package]]
+name = "manfil-codegen"
+version = "26.9.1"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "manfil-config"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "arc-swap",
+ "bitflags",
+ "globset",
+ "hashbrown 0.17.2",
+ "inventory",
+ "manfil-binding",
+ "manfil-codegen",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-widgets",
+ "mlua",
+ "regex",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "teli-core",
+ "teli-widgets",
+ "tokio",
+ "toml",
+]
+
+[[package]]
+name = "manfil-core"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "dyn-clone",
+ "hashbrown 0.17.2",
+ "manfil-adapter",
+ "manfil-binding",
+ "manfil-config",
+ "manfil-dds",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-prebuilt",
+ "manfil-runner",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-tui",
+ "manfil-watcher",
+ "manfil-widgets",
+ "mlua",
+ "parking_lot 0.13.0",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "syntect",
+ "teli-core",
+ "teli-widgets",
+ "tokio",
+ "unicode-width",
+]
+
+[[package]]
+name = "manfil-dds"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "foldhash",
+ "hashbrown 0.17.2",
+ "inventory",
+ "manfil-boot",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-version",
+ "mlua",
+ "parking_lot 0.13.0",
+ "paste",
+ "serde",
+ "serde_json",
+ "strum 0.28.0",
+ "tokio",
+ "tokio-stream",
+ "uds_windows",
+]
+
+[[package]]
+name = "manfil-emulator"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "arc-swap",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-ffi"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "data-encoding",
+ "libc",
+ "manfil-macro",
+ "manfil-shim",
+ "mlua",
+ "objc2",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "rand 0.10.5",
+ "rustix",
+ "serde",
+ "strum 0.28.0",
+ "thiserror 2.0.21",
+ "tokio",
+ "windows 0.101.0",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-fm"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "clap",
+ "clap_complete",
+ "log",
+ "manfil-actor",
+ "manfil-adapter",
+ "manfil-binding",
+ "manfil-boot",
+ "manfil-config",
+ "manfil-core",
+ "manfil-dds",
+ "manfil-emulator",
+ "manfil-ffi",
+ "manfil-fs",
+ "manfil-headless",
+ "manfil-macro",
+ "manfil-plugin",
+ "manfil-proxy",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-tui",
+ "manfil-version",
+ "manfil-vfs",
+ "manfil-watcher",
+ "manfil-widgets",
+ "mlua",
+ "rustix",
+ "signal-hook-tokio",
+ "teli-core",
+ "teli-widgets",
+ "tikv-jemallocator",
+ "tokio",
+ "tokio-stream",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "manfil-fs"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "arc-swap",
+ "bitflags",
+ "cfg_aliases",
+ "chrono",
+ "data-encoding",
+ "dirs",
+ "dispatch2",
+ "ds_parser",
+ "either",
+ "foldhash",
+ "hashbrown 0.17.2",
+ "inventory",
+ "libc",
+ "manfil-binding",
+ "manfil-codegen",
+ "manfil-ffi",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "mlua",
+ "objc2-core-foundation",
+ "objc2-disk-arbitration",
+ "parking_lot 0.13.0",
+ "percent-encoding",
+ "rand 0.10.5",
+ "regex",
+ "regex-syntax",
+ "rustix",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "tokio",
+ "tokio-util",
+ "trash",
+ "unicode-normalization",
+ "vinbox_fs",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-headless"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "manfil-boot",
+ "manfil-config",
+ "manfil-dds",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-plugin",
+ "manfil-runner",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-vfs",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-macro"
+version = "26.9.1"
+dependencies = [
+ "inventory",
+]
+
+[[package]]
+name = "manfil-packing"
+version = "26.9.1"
+
+[[package]]
+name = "manfil-parser"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "bitflags",
+ "hashbrown 0.17.2",
+ "manfil-binding",
+ "manfil-boot",
+ "manfil-config",
+ "manfil-core",
+ "manfil-dds",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-vfs",
+ "manfil-widgets",
+ "mlua",
+ "paste",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "teli-core",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-plugin"
+version = "26.9.1"
+dependencies = [
+ "ansi-to-tui",
+ "anyhow",
+ "base64",
+ "futures",
+ "inventory",
+ "libc",
+ "manfil-adapter",
+ "manfil-binding",
+ "manfil-boot",
+ "manfil-codegen",
+ "manfil-config",
+ "manfil-core",
+ "manfil-dds",
+ "manfil-emulator",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-proxy",
+ "manfil-runner",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "manfil-vfs",
+ "manfil-widgets",
+ "mlua",
+ "parking_lot 0.13.0",
+ "percent-encoding",
+ "ratatui-core",
+ "reqwest",
+ "serde_json",
+ "teli-core",
+ "teli-widgets",
+ "tokio",
+ "tokio-stream",
+ "twox-hash",
+ "unicode-width",
+]
+
+[[package]]
+name = "manfil-prebuilt"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "34239031139d35ee67b0340157b5254141d7cb25eb85358cbbf8d7df0baccc9a"
+
+[[package]]
+name = "manfil-proxy"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "manfil-config",
+ "manfil-core",
+ "manfil-dds",
+ "manfil-macro",
+ "manfil-scheduler",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-widgets",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-runner"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "futures",
+ "hashbrown 0.17.2",
+ "inventory",
+ "manfil-binding",
+ "manfil-config",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-version",
+ "mlua",
+ "parking_lot 0.13.0",
+ "strum 0.28.0",
+ "syntect",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "manfil-scheduler"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "async-priority-channel",
+ "foldhash",
+ "hashbrown 0.17.2",
+ "lru 0.19.2",
+ "manfil-binding",
+ "manfil-config",
+ "manfil-dds",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-runner",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-vfs",
+ "mlua",
+ "ordered-float 5.5.1",
+ "parking_lot 0.13.0",
+ "rustix",
+ "serde",
+ "strum 0.28.0",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-sftp"
+version = "26.9.1"
+dependencies = [
+ "bitflags",
+ "hashbrown 0.17.2",
+ "parking_lot 0.13.0",
+ "pin-project",
+ "russh",
+ "serde",
+ "strum 0.28.0",
+ "tokio",
+ "typed-path",
+]
+
+[[package]]
+name = "manfil-shared"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "clap",
+ "dyn-clone",
+ "foldhash",
+ "futures",
+ "hashbrown 0.17.2",
+ "inventory",
+ "manfil-codegen",
+ "manfil-macro",
+ "manfil-shim",
+ "manfil-term",
+ "memchr",
+ "mlua",
+ "ordered-float 5.5.1",
+ "parking_lot 0.13.0",
+ "paste",
+ "percent-encoding",
+ "pin-project",
+ "rustix",
+ "serde",
+ "serde_with",
+ "strum 0.28.0",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "typed-path",
+ "windows 0.101.0",
+]
+
+[[package]]
+name = "manfil-shim"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "arc-swap",
+ "clap",
+ "clap_complete",
+ "compact_str 0.10.0",
+ "dirs",
+ "fdlimit",
+ "hashbrown 0.17.2",
+ "indexmap 2.15.0",
+ "libc",
+ "manfil-codegen",
+ "manfil-macro",
+ "memchr",
+ "mlua",
+ "percent-encoding",
+ "rustls",
+ "serde",
+ "strum 0.28.0",
+ "teli-core",
+ "teli-widgets",
+ "thiserror 2.0.21",
+ "tokio",
+ "toml",
+ "tracing-core",
+ "twox-hash",
+ "typed-path",
+ "uds_windows",
+ "unicode-segmentation",
+ "unicode-width",
+ "uzers",
+ "windows 0.101.0",
+ "windows-registry",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-term"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "base64",
+ "bitflags",
+ "futures",
+ "manfil-macro",
+ "manfil-shim",
+ "manfil-tty",
+ "mlua",
+ "parking_lot 0.13.0",
+ "rustix",
+ "serde",
+ "signal-hook",
+ "strum 0.28.0",
+ "thiserror 2.0.21",
+ "tokio",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-tty"
+version = "26.9.1"
+dependencies = [
+ "base64",
+ "bitflags",
+ "libc",
+ "manfil-ffi",
+ "manfil-macro",
+ "manfil-shim",
+ "mlua",
+ "parking_lot 0.13.0",
+ "ring",
+ "rustix",
+ "teli-core",
+ "windows-registry",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "manfil-tui"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "manfil-config",
+ "manfil-emulator",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "teli-core",
+ "tokio",
+]
+
+[[package]]
+name = "manfil-version"
+version = "26.9.1"
+dependencies = [
+ "vergen-gitcl",
+]
+
+[[package]]
+name = "manfil-vfs"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "deadpool",
+ "either",
+ "foldhash",
+ "futures",
+ "hashbrown 0.17.2",
+ "inventory",
+ "manfil-binding",
+ "manfil-codegen",
+ "manfil-config",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-runner",
+ "manfil-sftp",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-widgets",
+ "mlua",
+ "parking_lot 0.13.0",
+ "pin-project",
+ "rand 0.10.5",
+ "russh",
+ "tokio",
+ "tokio-util",
+ "typed-path",
+]
+
+[[package]]
+name = "manfil-watcher"
+version = "26.9.1"
+dependencies = [
+ "foldhash",
+ "futures",
+ "hashbrown 0.17.2",
+ "manfil-binding",
+ "manfil-dds",
+ "manfil-fs",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-vfs",
+ "notify",
+ "parking_lot 0.13.0",
+ "tokio",
+ "tokio-stream",
+ "tokio-util",
+]
+
+[[package]]
+name = "manfil-widgets"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "clipboard-win",
+ "dyn-clone",
+ "futures",
+ "inventory",
+ "manfil-binding",
+ "manfil-macro",
+ "manfil-shared",
+ "manfil-shim",
+ "manfil-term",
+ "manfil-tty",
+ "mlua",
+ "parking_lot 0.13.0",
+ "serde",
+ "strum 0.28.0",
+ "teli-core",
+ "teli-widgets",
+ "tokio",
+ "tokio-stream",
+ "unicode-width",
+]
+
+[[package]]
 name = "matchers"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2064,9 +2867,9 @@ dependencies = [
 
 [[package]]
 name = "mio"
-version = "1.2.5"
+version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "log",
@@ -2140,9 +2943,9 @@ dependencies = [
 
 [[package]]
 name = "module-lattice"
-version = "0.2.6"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd2d44726fa99101900dbaee1ee3821fecffe3eac435ac75ffa18be3a538e8aa"
+checksum = "c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4"
 dependencies = [
  "ctutils",
  "hybrid-array",
@@ -2152,9 +2955,9 @@ dependencies = [
 
 [[package]]
 name = "moxcms"
-version = "0.8.1"
+version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b"
+checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
 dependencies = [
  "num-traits",
  "pxfm",
@@ -2162,9 +2965,9 @@ dependencies = [
 
 [[package]]
 name = "moxcms"
-version = "0.9.2"
+version = "0.9.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "561875e11b3d8618524f974f85e4bbd05a64a112b8f7541ffcc236b5166c0564"
+checksum = "4f3bde630df94effd8757e7c27b9d9871141a5f79f1b39727c7ace2e47c5a0bf"
 dependencies = [
  "num-traits",
  "pxfm",
@@ -2587,7 +3390,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cb7a42747bbcc4374e6922a15040dccacf720e4ce48a77e668f7116b9aa19a0a"
 dependencies = [
  "base64",
- "indexmap 2.14.2",
+ "indexmap 2.15.0",
  "quick-xml",
  "serde",
  "time",
@@ -2680,9 +3483,9 @@ dependencies = [
 
 [[package]]
 name = "pxfm"
-version = "0.1.30"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
+checksum = "5688da11ccf90d77535f99e6ea6db13c1c8930cfd0f48a28e00127750724006d"
 
 [[package]]
 name = "qoi"
@@ -2784,13 +3587,14 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 [[package]]
 name = "ratatui-core"
 version = "0.1.2"
-source = "git+https://github.com/yazi-rs/ratatui.git?branch=fix_buffer_diff_wide_cells#dde5e05eccfe5b7cb7712b4bdf76edd0c2cd1f25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cbb175c433c8e28a809d1f5773a2ae96e68c0ce40db865cbab1020bf33ae479c"
 dependencies = [
  "bitflags",
- "compact_str",
+ "compact_str 0.9.1",
  "critical-section",
  "hashbrown 0.17.2",
- "itertools 0.15.0",
+ "itertools 0.14.0",
  "kasuari",
  "lru 0.18.5",
  "palette",
@@ -2799,26 +3603,6 @@ dependencies = [
  "thiserror 2.0.21",
  "unicode-segmentation",
  "unicode-truncate",
- "unicode-width",
-]
-
-[[package]]
-name = "ratatui-widgets"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66e3d19bcc9130ca376277d93b60767ff121ace3be06f5f95f81dd68956407d1"
-dependencies = [
- "bitflags",
- "hashbrown 0.17.2",
- "indoc",
- "instability",
- "itertools 0.14.0",
- "line-clipping",
- "ratatui-core",
- "serde",
- "strum 0.28.0",
- "time",
- "unicode-segmentation",
  "unicode-width",
 ]
 
@@ -3068,9 +3852,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.48"
+version = "0.23.49"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
  "once_cell",
  "ring",
@@ -3146,13 +3930,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "safe_arch"
-version = "1.2.0"
+name = "ryu"
+version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f"
-dependencies = [
- "bytemuck",
-]
+checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "same-file"
@@ -3312,7 +4093,7 @@ dependencies = [
  "hashbrown 0.17.2",
  "hex",
  "indexmap 1.9.3",
- "indexmap 2.14.2",
+ "indexmap 2.15.0",
  "jiff 0.2.46",
  "jiff 1.1.1",
  "schemars 0.9.0",
@@ -3470,9 +4251,9 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "socket2"
-version = "0.6.5"
+version = "0.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -3696,6 +4477,43 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1bbb9f3c5c463a01705937a24fdabc5047929ac764b2d5b9cf681c1f5041ed5"
 
 [[package]]
+name = "teli-core"
+version = "0.1.2"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"
+dependencies = [
+ "bitflags",
+ "compact_str 0.10.0",
+ "hashbrown 0.17.2",
+ "itertools 0.15.0",
+ "kasuari",
+ "lru 0.18.5",
+ "serde",
+ "strum 0.28.0",
+ "thiserror 2.0.21",
+ "unicode-segmentation",
+ "unicode-truncate",
+ "unicode-width",
+]
+
+[[package]]
+name = "teli-widgets"
+version = "0.3.2"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"
+dependencies = [
+ "bitflags",
+ "hashbrown 0.17.2",
+ "indoc",
+ "instability",
+ "itertools 0.15.0",
+ "line-clipping",
+ "strum 0.28.0",
+ "teli-core",
+ "time",
+ "unicode-segmentation",
+ "unicode-width",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3841,9 +4659,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
 dependencies = [
  "bytes",
  "libc",
@@ -3908,7 +4726,7 @@ version = "1.2.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
 dependencies = [
- "indexmap 2.14.2",
+ "indexmap 2.15.0",
  "serde_core",
  "serde_spanned",
  "toml_datetime",
@@ -4012,22 +4830,21 @@ dependencies = [
 
 [[package]]
 name = "tracing-attributes"
-version = "0.1.31"
+version = "0.1.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
+checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "tracing-core"
-version = "0.1.36"
+version = "0.1.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
+checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 dependencies = [
- "once_cell",
  "valuable",
 ]
 
@@ -4062,21 +4879,17 @@ dependencies = [
 
 [[package]]
 name = "trash"
-version = "5.4.0"
+version = "5.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7363f9516b65bd2e855f4e6c3338b1a98efc2773c25349c958908897e1170ded"
+checksum = "9e1720ba5e47e99caccf9c4ffa27fff6721ef3739be724bca9f1cff22e6a4e79"
 dependencies = [
  "jiff 1.1.1",
  "libc",
  "log",
  "objc2",
  "objc2-foundation",
- "once_cell",
- "percent-encoding",
- "scopeguard",
  "urlencoding",
  "windows 0.62.2",
- "windows-core 0.62.2",
 ]
 
 [[package]]
@@ -4298,6 +5111,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "vinbox_fs"
+version = "26.9.1"
+dependencies = [
+ "anyhow",
+ "tokio",
+]
+
+[[package]]
 name = "walkdir"
 version = "2.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4436,12 +5257,11 @@ dependencies = [
 
 [[package]]
 name = "wide"
-version = "1.7.1"
+version = "1.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f"
+checksum = "bbd369bff78f02972ae98b7c4f78e737b626266f55d779fb1e40e91babb72a09"
 dependencies = [
  "bytemuck",
- "safe_arch",
 ]
 
 [[package]]
@@ -4823,791 +5643,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
 
 [[package]]
-name = "yazi-actor"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "either",
- "foldhash",
- "futures",
- "hashbrown 0.17.2",
- "inventory",
- "libc",
- "mlua",
- "paste",
- "ratatui-core",
- "tokio",
- "tokio-stream",
- "yazi-binding",
- "yazi-boot",
- "yazi-config",
- "yazi-core",
- "yazi-dds",
- "yazi-emulator",
- "yazi-fs",
- "yazi-macro",
- "yazi-parser",
- "yazi-plugin",
- "yazi-proxy",
- "yazi-runner",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-tui",
- "yazi-vfs",
- "yazi-watcher",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-adapter"
-version = "26.9.1"
-dependencies = [
- "ansi-to-tui",
- "anyhow",
- "base64",
- "image",
- "inventory",
- "moxcms 0.9.2",
- "palette",
- "quantette",
- "ratatui-core",
- "strum 0.28.0",
- "tokio",
- "yazi-config",
- "yazi-emulator",
- "yazi-ffi",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-tty",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-binding"
-version = "26.9.1"
-dependencies = [
- "ansi-to-tui",
- "anyhow",
- "arc-swap",
- "chrono",
- "form_urlencoded",
- "futures",
- "hashbrown 0.17.2",
- "http-body-util",
- "hyper",
- "hyper-util",
- "image",
- "inventory",
- "mlua",
- "parking_lot 0.13.0",
- "percent-encoding",
- "ratatui-core",
- "ratatui-widgets",
- "reqwest",
- "rustix",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "thiserror 2.0.21",
- "tokio",
- "tokio-stream",
- "tokio-util",
- "unicode-width",
- "windows-sys 0.101.0",
- "yazi-codegen",
- "yazi-ffi",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
-]
-
-[[package]]
-name = "yazi-boot"
-version = "26.9.1"
-dependencies = [
- "clap",
- "hashbrown 0.17.2",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
-]
-
-[[package]]
-name = "yazi-build"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "yazi-macro",
- "yazi-tty",
-]
-
-[[package]]
-name = "yazi-cli"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "clap",
- "clap_complete",
- "hashbrown 0.17.2",
- "regex",
- "serde",
- "serde_json",
- "tokio",
- "toml",
- "twox-hash",
- "yazi-adapter",
- "yazi-boot",
- "yazi-config",
- "yazi-dds",
- "yazi-emulator",
- "yazi-fs",
- "yazi-headless",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-version",
-]
-
-[[package]]
-name = "yazi-codegen"
-version = "26.9.1"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "yazi-config"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "arc-swap",
- "bitflags",
- "globset",
- "hashbrown 0.17.2",
- "inventory",
- "mlua",
- "ratatui-core",
- "ratatui-widgets",
- "regex",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "tokio",
- "toml",
- "yazi-binding",
- "yazi-codegen",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-core"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "dyn-clone",
- "hashbrown 0.17.2",
- "mlua",
- "parking_lot 0.13.0",
- "ratatui-core",
- "ratatui-widgets",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "syntect",
- "tokio",
- "unicode-width",
- "yazi-adapter",
- "yazi-binding",
- "yazi-config",
- "yazi-dds",
- "yazi-fs",
- "yazi-macro",
- "yazi-prebuilt",
- "yazi-runner",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-tui",
- "yazi-watcher",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-dds"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "foldhash",
- "hashbrown 0.17.2",
- "inventory",
- "mlua",
- "parking_lot 0.13.0",
- "paste",
- "serde",
- "serde_json",
- "strum 0.28.0",
- "tokio",
- "tokio-stream",
- "uds_windows",
- "yazi-boot",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-version",
-]
-
-[[package]]
-name = "yazi-emulator"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "arc-swap",
- "tokio",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
-]
-
-[[package]]
-name = "yazi-ffi"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "chrono",
- "data-encoding",
- "libc",
- "mlua",
- "objc2",
- "objc2-core-foundation",
- "objc2-foundation",
- "rand 0.10.5",
- "rustix",
- "serde",
- "strum 0.28.0",
- "thiserror 2.0.21",
- "tokio",
- "windows 0.101.0",
- "windows-sys 0.101.0",
- "yazi-macro",
- "yazi-shim",
-]
-
-[[package]]
-name = "yazi-fm"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "clap",
- "clap_complete",
- "log",
- "mlua",
- "ratatui-core",
- "ratatui-widgets",
- "rustix",
- "signal-hook-tokio",
- "tikv-jemallocator",
- "tokio",
- "tokio-stream",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "yazi-actor",
- "yazi-adapter",
- "yazi-binding",
- "yazi-boot",
- "yazi-config",
- "yazi-core",
- "yazi-dds",
- "yazi-emulator",
- "yazi-ffi",
- "yazi-fs",
- "yazi-headless",
- "yazi-macro",
- "yazi-plugin",
- "yazi-proxy",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-tui",
- "yazi-version",
- "yazi-vfs",
- "yazi-watcher",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-fs"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "arc-swap",
- "bitflags",
- "cfg_aliases",
- "chrono",
- "data-encoding",
- "dirs",
- "dispatch2",
- "ds_parser",
- "either",
- "foldhash",
- "hashbrown 0.17.2",
- "inventory",
- "libc",
- "mlua",
- "objc2-core-foundation",
- "objc2-disk-arbitration",
- "parking_lot 0.13.0",
- "percent-encoding",
- "rand 0.10.5",
- "regex",
- "regex-syntax",
- "rustix",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "tokio",
- "tokio-util",
- "trash",
- "unicode-normalization",
- "windows 0.101.0",
- "windows-core 0.101.0",
- "windows-sys 0.101.0",
- "yazi-binding",
- "yazi-codegen",
- "yazi-ffi",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
-]
-
-[[package]]
-name = "yazi-headless"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "tokio",
- "yazi-boot",
- "yazi-config",
- "yazi-dds",
- "yazi-fs",
- "yazi-macro",
- "yazi-plugin",
- "yazi-runner",
- "yazi-shared",
- "yazi-shim",
- "yazi-vfs",
-]
-
-[[package]]
-name = "yazi-macro"
-version = "26.9.1"
-dependencies = [
- "inventory",
-]
-
-[[package]]
-name = "yazi-packing"
-version = "26.9.1"
-
-[[package]]
-name = "yazi-parser"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "bitflags",
- "hashbrown 0.17.2",
- "mlua",
- "paste",
- "ratatui-core",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "tokio",
- "yazi-binding",
- "yazi-boot",
- "yazi-config",
- "yazi-core",
- "yazi-dds",
- "yazi-fs",
- "yazi-macro",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-vfs",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-plugin"
-version = "26.9.1"
-dependencies = [
- "ansi-to-tui",
- "anyhow",
- "base64",
- "futures",
- "inventory",
- "libc",
- "mlua",
- "parking_lot 0.13.0",
- "percent-encoding",
- "ratatui-core",
- "ratatui-widgets",
- "reqwest",
- "serde_json",
- "tokio",
- "tokio-stream",
- "twox-hash",
- "unicode-width",
- "yazi-adapter",
- "yazi-binding",
- "yazi-boot",
- "yazi-codegen",
- "yazi-config",
- "yazi-core",
- "yazi-dds",
- "yazi-emulator",
- "yazi-fs",
- "yazi-macro",
- "yazi-proxy",
- "yazi-runner",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
- "yazi-vfs",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-prebuilt"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33232d9116df6415ddfcdf72701b1b7439ce87f240a14723e8dd5d17e7ed5f98"
-
-[[package]]
-name = "yazi-proxy"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "tokio",
- "yazi-config",
- "yazi-core",
- "yazi-dds",
- "yazi-macro",
- "yazi-scheduler",
- "yazi-shared",
- "yazi-shim",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-runner"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "futures",
- "hashbrown 0.17.2",
- "inventory",
- "mlua",
- "parking_lot 0.13.0",
- "strum 0.28.0",
- "syntect",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "yazi-binding",
- "yazi-config",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-version",
-]
-
-[[package]]
-name = "yazi-scheduler"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "async-priority-channel",
- "foldhash",
- "hashbrown 0.17.2",
- "lru 0.19.2",
- "mlua",
- "ordered-float 5.5.1",
- "parking_lot 0.13.0",
- "rustix",
- "serde",
- "strum 0.28.0",
- "tokio",
- "yazi-binding",
- "yazi-config",
- "yazi-dds",
- "yazi-fs",
- "yazi-macro",
- "yazi-runner",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-vfs",
-]
-
-[[package]]
-name = "yazi-sftp"
-version = "26.9.1"
-dependencies = [
- "bitflags",
- "hashbrown 0.17.2",
- "parking_lot 0.13.0",
- "pin-project",
- "russh",
- "serde",
- "strum 0.28.0",
- "tokio",
- "typed-path",
-]
-
-[[package]]
-name = "yazi-shared"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "clap",
- "dyn-clone",
- "foldhash",
- "futures",
- "hashbrown 0.17.2",
- "inventory",
- "memchr",
- "mlua",
- "ordered-float 5.5.1",
- "parking_lot 0.13.0",
- "paste",
- "percent-encoding",
- "pin-project",
- "rustix",
- "serde",
- "serde_with",
- "strum 0.28.0",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "typed-path",
- "windows 0.101.0",
- "yazi-codegen",
- "yazi-macro",
- "yazi-shim",
- "yazi-term",
-]
-
-[[package]]
-name = "yazi-shim"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "arc-swap",
- "clap",
- "clap_complete",
- "compact_str",
- "dirs",
- "fdlimit",
- "hashbrown 0.17.2",
- "indexmap 2.14.2",
- "libc",
- "memchr",
- "mlua",
- "percent-encoding",
- "ratatui-core",
- "ratatui-widgets",
- "rustls",
- "serde",
- "strum 0.28.0",
- "thiserror 2.0.21",
- "tokio",
- "toml",
- "tracing-core",
- "twox-hash",
- "typed-path",
- "uds_windows",
- "unicode-segmentation",
- "unicode-width",
- "uzers",
- "windows 0.101.0",
- "windows-registry",
- "windows-sys 0.101.0",
- "yazi-codegen",
- "yazi-macro",
-]
-
-[[package]]
-name = "yazi-term"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "base64",
- "bitflags",
- "futures",
- "mlua",
- "parking_lot 0.13.0",
- "rustix",
- "serde",
- "signal-hook",
- "strum 0.28.0",
- "thiserror 2.0.21",
- "tokio",
- "windows-sys 0.101.0",
- "yazi-macro",
- "yazi-shim",
- "yazi-tty",
-]
-
-[[package]]
-name = "yazi-tty"
-version = "26.9.1"
-dependencies = [
- "base64",
- "bitflags",
- "libc",
- "mlua",
- "parking_lot 0.13.0",
- "ratatui-core",
- "ring",
- "rustix",
- "windows-registry",
- "windows-sys 0.101.0",
- "yazi-ffi",
- "yazi-macro",
- "yazi-shim",
-]
-
-[[package]]
-name = "yazi-tui"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "ratatui-core",
- "tokio",
- "yazi-config",
- "yazi-emulator",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
-]
-
-[[package]]
-name = "yazi-version"
-version = "26.9.1"
-dependencies = [
- "vergen-gitcl",
-]
-
-[[package]]
-name = "yazi-vfs"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "chrono",
- "deadpool",
- "either",
- "foldhash",
- "futures",
- "hashbrown 0.17.2",
- "inventory",
- "mlua",
- "parking_lot 0.13.0",
- "pin-project",
- "rand 0.10.5",
- "russh",
- "tokio",
- "tokio-util",
- "typed-path",
- "yazi-binding",
- "yazi-codegen",
- "yazi-config",
- "yazi-fs",
- "yazi-macro",
- "yazi-runner",
- "yazi-sftp",
- "yazi-shared",
- "yazi-shim",
- "yazi-widgets",
-]
-
-[[package]]
-name = "yazi-watcher"
-version = "26.9.1"
-dependencies = [
- "foldhash",
- "futures",
- "hashbrown 0.17.2",
- "notify",
- "parking_lot 0.13.0",
- "tokio",
- "tokio-stream",
- "tokio-util",
- "yazi-binding",
- "yazi-dds",
- "yazi-fs",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-vfs",
-]
-
-[[package]]
-name = "yazi-widgets"
-version = "26.9.1"
-dependencies = [
- "anyhow",
- "clipboard-win",
- "dyn-clone",
- "futures",
- "inventory",
- "mlua",
- "parking_lot 0.13.0",
- "ratatui-core",
- "ratatui-widgets",
- "serde",
- "strum 0.28.0",
- "tokio",
- "tokio-stream",
- "unicode-width",
- "yazi-binding",
- "yazi-macro",
- "yazi-shared",
- "yazi-shim",
- "yazi-term",
- "yazi-tty",
-]
-
-[[package]]
 name = "yoke"
 version = "0.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5745,3 +5780,23 @@ checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 dependencies = [
  "zune-core",
 ]
+
+[[patch.unused]]
+name = "teli-crossterm"
+version = "0.1.2"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"
+
+[[patch.unused]]
+name = "teli-termina"
+version = "0.1.0"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"
+
+[[patch.unused]]
+name = "teli-termion"
+version = "0.1.2"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"
+
+[[patch.unused]]
+name = "teli-termwiz"
+version = "0.1.2"
+source = "git+https://github.com/takebox/teli.git?branch=main#09dbbaf6689e242645924589cac8a1c621588990"

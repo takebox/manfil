@@ -1,9 +1,9 @@
-name: yazi
+name: manfil
 base: core24
-adopt-info: yazi
+adopt-info: manfil
 summary: Blazing fast terminal file manager written in Rust, based on async I/O.
 description: |
-  Yazi is a terminal file manager written in Rust, based on non-blocking async I/O.
+  Manfil is a terminal file manager written in Rust, based on non-blocking async I/O.
   It aims to provide an efficient, user-friendly, and customizable file management experience.
 license: MIT
 grade: stable
@@ -14,8 +14,8 @@ platforms:
   arm64:
 
 apps:
-  yazi:
-    command: yazi
+  manfil:
+    command: manfil
     environment:
       PATH: $SNAP/bin:$SNAP/usr/bin:$PATH
   ya:
@@ -24,9 +24,9 @@ apps:
       PATH: $SNAP/bin:$SNAP/usr/bin:$PATH
 
 parts:
-  yazi:
+  manfil:
     plugin: rust
-    source: https://github.com/sxyazi/yazi.git
+    source: https://github.com/takebox/manfil.git
     stage-snaps:
       - jq
     stage-packages:
@@ -44,7 +44,7 @@ parts:
       - zoxide
     override-build: |
       cargo xtask install --bin-dir "$CRAFT_PART_INSTALL"
-      craftctl set version="v$("$CRAFT_PART_INSTALL/yazi" --version | sed -nE 's/^\s+Version:\s+//p' | sed -E 's/[ ()]+/-/g; s/-+$//')"
+      craftctl set version="v$("$CRAFT_PART_INSTALL/manfil" --version | sed -nE 's/^\s+Version:\s+//p' | sed -E 's/[ ()]+/-/g; s/-+$//')"
     build-attributes:
       - enable-patchelf
     organize:
@@ -119,7 +119,7 @@ parts:
       - -usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/libzvbi-chains.so.0.0.0
 
   # The Ubuntu `imagemagick` package does not ship a `magick` binary,
-  # which `yazi` looks for. Building the package oursleves yields the
+  # which `manfil` looks for. Building the package oursleves yields the
   # expected binary without much overhead, and works across platforms.
   magick:
     plugin: autotools
@@ -147,7 +147,7 @@ parts:
       - usr/lib/libMagickWand-7.Q16HDRI.so*
 
   cleanup:
-    after: [yazi, magick]
+    after: [manfil, magick]
     plugin: nil
     build-packages:
       - patchelf

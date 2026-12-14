@@ -1,0 +1,39 @@
+[package]
+name                   = "manfil-runner"
+description            = "Manfil Lua runner"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default      = [ "vendored-lua" ]
+vendored-lua = [ "mlua/vendored" ]
+
+[dependencies]
+manfil-binding = { path = "../manfil-binding", version = "26.9.1" }
+manfil-config  = { path = "../manfil-config", version = "26.9.1" }
+manfil-fs      = { path = "../manfil-fs", version = "26.9.1" }
+manfil-macro   = { path = "../manfil-macro", version = "26.9.1" }
+manfil-shared  = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim    = { path = "../manfil-shim", version = "26.9.1" }
+manfil-version = { path = "../manfil-version", version = "26.9.1" }
+
+# External dependencies
+anyhow      = { workspace = true }
+futures     = { workspace = true }
+hashbrown   = { workspace = true }
+inventory   = { workspace = true }
+mlua        = { workspace = true }
+parking_lot = { workspace = true }
+strum       = { workspace = true }
+syntect     = { workspace = true }
+thiserror   = { workspace = true }
+tokio       = { workspace = true }
+tokio-util  = { workspace = true }

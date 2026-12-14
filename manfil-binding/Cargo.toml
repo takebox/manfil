@@ -1,0 +1,59 @@
+[package]
+name                   = "manfil-binding"
+description            = "Manfil Lua bindings"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default      = [ "vendored-lua" ]
+vendored-lua = [ "mlua/vendored" ]
+
+[dependencies]
+manfil-codegen = { path = "../manfil-codegen", version = "26.9.1" }
+manfil-ffi     = { path = "../manfil-ffi", version = "26.9.1" }
+manfil-macro   = { path = "../manfil-macro", version = "26.9.1" }
+manfil-shared  = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim    = { path = "../manfil-shim", version = "26.9.1" }
+
+# External dependencies
+ansi-to-tui      = { workspace = true }
+anyhow           = { workspace = true }
+arc-swap         = { workspace = true }
+chrono           = { workspace = true }
+form_urlencoded  = { workspace = true }
+futures          = { workspace = true }
+hashbrown        = { workspace = true }
+http-body-util   = "0.1.5"
+hyper            = { version = "1.13.1", features = [ "client", "http1" ] }
+hyper-util       = { version = "0.1.22", features = [ "tokio" ] }
+image            = { workspace = true }
+inventory        = { workspace = true }
+mlua             = { workspace = true }
+parking_lot      = { workspace = true }
+percent-encoding = { workspace = true }
+teli-core     = { workspace = true }
+teli-widgets  = { workspace = true }
+ratatui-core  = { workspace = true }
+reqwest          = { workspace = true }
+serde            = { workspace = true }
+serde_with       = { workspace = true }
+strum            = { workspace = true }
+thiserror        = { workspace = true }
+tokio     	      = { workspace = true }
+tokio-stream     = { workspace = true }
+tokio-util       = { workspace = true, features = [ "io", "rt" ] }
+unicode-width    = { workspace = true }
+
+[target."cfg(unix)".dependencies]
+rustix = { workspace = true }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = [ "Win32_Foundation", "Win32_System_JobObjects" ] }

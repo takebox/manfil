@@ -1,0 +1,27 @@
+[package]
+name                   = "manfil-proxy"
+description            = "Manfil event proxy"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+manfil-config    = { path = "../manfil-config", version = "26.9.1" }
+manfil-core      = { path = "../manfil-core", version = "26.9.1" }
+manfil-macro     = { path = "../manfil-macro", version = "26.9.1" }
+manfil-scheduler = { path = "../manfil-scheduler", version = "26.9.1" }
+manfil-dds       = { path = "../manfil-dds", version = "26.9.1" }
+manfil-shared    = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim      = { path = "../manfil-shim", version = "26.9.1" }
+manfil-widgets   = { path = "../manfil-widgets", version = "26.9.1" }
+
+# External dependencies
+anyhow = { workspace = true }
+tokio  = { workspace = true }

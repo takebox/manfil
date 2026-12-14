@@ -1,0 +1,43 @@
+[package]
+name                   = "manfil-vfs"
+description            = "Manfil virtual file system"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+manfil-binding = { path = "../manfil-binding", version = "26.9.1" }
+manfil-codegen = { path = "../manfil-codegen", version = "26.9.1" }
+manfil-config  = { path = "../manfil-config", version = "26.9.1" }
+manfil-fs      = { path = "../manfil-fs", version = "26.9.1" }
+manfil-macro   = { path = "../manfil-macro", version = "26.9.1" }
+manfil-runner  = { path = "../manfil-runner", version = "26.9.1" }
+manfil-sftp    = { path = "../manfil-sftp", version = "26.9.1" }
+manfil-shared  = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim    = { path = "../manfil-shim", version = "26.9.1" }
+manfil-widgets = { path = "../manfil-widgets", version = "26.9.1" }
+
+# External dependencies
+anyhow      = { workspace = true }
+chrono      = { workspace = true }
+deadpool    = { version = "0.13.1", default-features = false, features = [ "managed", "rt_tokio_1" ] }
+either      = { workspace = true }
+foldhash    = { workspace = true }
+futures     = { workspace = true }
+hashbrown   = { workspace = true }
+inventory   = { workspace = true }
+mlua        = { workspace = true }
+parking_lot = { workspace = true }
+pin-project = { workspace = true }
+rand        = { workspace = true }
+russh       = { workspace = true }
+tokio       = { workspace = true }
+tokio-util  = { workspace = true }
+typed-path  = { workspace = true }

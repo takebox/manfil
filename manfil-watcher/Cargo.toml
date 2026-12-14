@@ -1,0 +1,32 @@
+[package]
+name                   = "manfil-watcher"
+description            = "Manfil file watcher"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+manfil-binding = { path = "../manfil-binding", version = "26.9.1" }
+manfil-dds     = { path = "../manfil-dds", version = "26.9.1" }
+manfil-fs      = { path = "../manfil-fs", version = "26.9.1" }
+manfil-macro   = { path = "../manfil-macro", version = "26.9.1" }
+manfil-shared  = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim    = { path = "../manfil-shim", version = "26.9.1" }
+manfil-vfs     = { path = "../manfil-vfs", version = "26.9.1" }
+
+# External dependencies
+foldhash     = { workspace = true }
+futures      = { workspace = true }
+hashbrown    = { workspace = true }
+notify       = { version = "9.0.0", default-features = false, features = [ "macos_fsevent" ] }
+parking_lot  = { workspace = true }
+tokio        = { workspace = true }
+tokio-stream = { workspace = true }
+tokio-util   = { workspace = true, features = [ "rt" ] }

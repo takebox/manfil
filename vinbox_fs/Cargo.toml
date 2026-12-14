@@ -1,0 +1,18 @@
+[package]
+name                   = "vinbox_fs"
+description            = "Vinbox virtual file system"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# External dependencies
+anyhow = { workspace = true }
+tokio  = { workspace = true }

@@ -1,0 +1,60 @@
+[package]
+name                   = "manfil-plugin"
+description            = "Manfil plugin system"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default      = [ "vendored-lua" ]
+vendored-lua = [ "mlua/vendored" ]
+
+[dependencies]
+manfil-adapter   = { path = "../manfil-adapter", version = "26.9.1" }
+manfil-binding   = { path = "../manfil-binding", version = "26.9.1" }
+manfil-boot      = { path = "../manfil-boot", version = "26.9.1" }
+manfil-codegen   = { path = "../manfil-codegen", version = "26.9.1" }
+manfil-config    = { path = "../manfil-config", version = "26.9.1" }
+manfil-core      = { path = "../manfil-core", version = "26.9.1" }
+manfil-dds       = { path = "../manfil-dds", version = "26.9.1" }
+manfil-emulator  = { path = "../manfil-emulator", version = "26.9.1" }
+manfil-fs        = { path = "../manfil-fs", version = "26.9.1" }
+manfil-macro     = { path = "../manfil-macro", version = "26.9.1" }
+manfil-proxy     = { path = "../manfil-proxy", version = "26.9.1" }
+manfil-runner    = { path = "../manfil-runner", version = "26.9.1" }
+manfil-scheduler = { path = "../manfil-scheduler", version = "26.9.1" }
+manfil-shared    = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim      = { path = "../manfil-shim", version = "26.9.1" }
+manfil-term      = { path = "../manfil-term", version = "26.9.1" }
+manfil-tty       = { path = "../manfil-tty", version = "26.9.1" }
+manfil-vfs       = { path = "../manfil-vfs", version = "26.9.1" }
+manfil-widgets   = { path = "../manfil-widgets", version = "26.9.1" }
+
+# External dependencies
+ansi-to-tui      = { workspace = true }
+anyhow           = { workspace = true }
+base64           = { workspace = true }
+futures          = { workspace = true }
+inventory        = { workspace = true }
+mlua             = { workspace = true }
+parking_lot      = { workspace = true }
+percent-encoding = { workspace = true }
+ratatui-core   = { workspace = true }
+teli-core     = { workspace = true }
+teli-widgets  = { workspace = true }
+reqwest          = { workspace = true }
+serde_json       = { workspace = true }
+tokio            = { workspace = true }
+tokio-stream     = { workspace = true }
+twox-hash        = { workspace = true }
+unicode-width    = { workspace = true }
+
+[target."cfg(unix)".dependencies]
+libc = { workspace = true }

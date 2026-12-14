@@ -1,0 +1,48 @@
+[package]
+name                   = "manfil-cli"
+description            = "Manfil command-line interface"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+manfil-adapter  = { path = "../manfil-adapter", version = "26.9.1" }
+manfil-boot     = { path = "../manfil-boot", version = "26.9.1" }
+manfil-config   = { path = "../manfil-config", version = "26.9.1" }
+manfil-dds      = { path = "../manfil-dds", version = "26.9.1" }
+manfil-emulator = { path = "../manfil-emulator", version = "26.9.1" }
+manfil-fs       = { path = "../manfil-fs", version = "26.9.1" }
+manfil-headless = { path = "../manfil-headless", version = "26.9.1" }
+manfil-macro    = { path = "../manfil-macro", version = "26.9.1" }
+manfil-shared   = { path = "../manfil-shared", version = "26.9.1" }
+manfil-shim     = { path = "../manfil-shim", version = "26.9.1" }
+manfil-term     = { path = "../manfil-term", version = "26.9.1" }
+manfil-tty      = { path = "../manfil-tty", version = "26.9.1" }
+manfil-version  = { path = "../manfil-version", version = "26.9.1" }
+
+# External dependencies
+anyhow        = { workspace = true }
+clap          = { workspace = true }
+clap_complete = { workspace = true }
+hashbrown     = { workspace = true }
+regex         = { workspace = true }
+serde         = { workspace = true }
+serde_json    = { workspace = true }
+tokio         = { workspace = true }
+toml          = { workspace = true }
+twox-hash     = { workspace = true }
+
+[[bin]]
+name = "mf"
+path = "src/main.rs"
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/manfil-{ target }{ archive-suffix }"
+bin-dir = "manfil-{ target }/{ bin }{ binary-ext }"

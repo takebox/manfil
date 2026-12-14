@@ -1,0 +1,48 @@
+[package]
+name                   = "manfil-shared"
+description            = "Manfil shared library"
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+authors.workspace      = true
+homepage.workspace     = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+manfil-codegen = { path = "../manfil-codegen", version = "26.9.1" }
+manfil-macro   = { path = "../manfil-macro", version = "26.9.1" }
+manfil-shim    = { path = "../manfil-shim", version = "26.9.1" }
+manfil-term    = { path = "../manfil-term", version = "26.9.1" }
+
+# External dependencies
+anyhow           = { workspace = true }
+clap             = { workspace = true }
+dyn-clone        = { workspace = true }
+foldhash         = { workspace = true }
+futures          = { workspace = true }
+hashbrown        = { workspace = true }
+inventory        = { workspace = true }
+memchr           = "2.8.4"
+mlua             = { workspace = true }
+ordered-float    = { workspace = true }
+parking_lot      = { workspace = true }
+paste            = { workspace = true }
+percent-encoding = { workspace = true }
+pin-project      = { workspace = true }
+serde            = { workspace = true }
+serde_with       = { workspace = true }
+strum            = { workspace = true }
+thiserror        = { workspace = true }
+tokio            = { workspace = true }
+tokio-util       = { workspace = true, features = [ "rt" ] }
+typed-path       = { workspace = true }
+
+[target."cfg(unix)".dependencies]
+rustix = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101.0", features = [ "Win32_UI_Shell" ] }

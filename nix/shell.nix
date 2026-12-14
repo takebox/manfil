@@ -1,13 +1,13 @@
 {
   mkShell,
-  yazi,
+  manfil,
   toolchain,
   cspell,
-  yazi-unwrapped,
+  manfil-unwrapped,
 }:
 
 mkShell {
-  packages = yazi.passthru.runtimePaths ++ [
+  packages = manfil.passthru.runtimePaths ++ [
     (toolchain.override {
       extensions = [
         "rust-src"
@@ -19,7 +19,7 @@ mkShell {
     cspell
   ];
 
-  inputsFrom = [ yazi-unwrapped ];
+  inputsFrom = [ manfil-unwrapped ];
 
   env.RUST_BACKTRACE = "1";
 }

@@ -9,4 +9,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: yazi-rs/.github/.github/workflows/validate-pr.yml@main
+    uses: takebox/.github/.github/workflows/validate-pr.yml@main

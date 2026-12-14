@@ -15,4 +15,4 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-    uses: yazi-rs/.github/.github/workflows/moderate.yml@main
+    uses: takebox/.github/.github/workflows/moderate.yml@main
