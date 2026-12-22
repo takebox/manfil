@@ -5,21 +5,26 @@ use manfil_shared::{
 	strand::{StrandBuf, StrandCow, AsStrand},
 	url::{AsUrl, Url, UrlBuf, UrlCow, UrlLike},
 };
-use tokio::io::{AsyncRead, AsyncSeek, AsyncWrite, ReadBuf};
+use tokio::{io::{AsyncRead, AsyncSeek, AsyncWrite, ReadBuf}, sync::mpsc};
 
 use manfil_fs::VINBOX_FS;
 use vinbox_fs::EntryKind;
 
 use crate::{
 	engine::{Attrs, Capabilities, Engine, DirReader, FileBuilder, FileHolder, Transit},
+	file::{File, FileExtra},
 	identity::Sameness,
+	remover::{Delta, Removal},
 	stat::{Stat, StatType},
 };
 
-/// Dummy file type for Vinbox engine.
-/// `vinbox_fs` does not yet expose byte-level file I/O, so all operations return `Unsupported`.
+/// File handle for Vinbox engine.
+/// `vinbox_fs` does not yet expose byte-level file I/O, so reads and writes fail
+/// with `Unsupported` until the crate gains those APIs.
 #[derive(Debug)]
-pub struct VinboxFile;
+pub struct VinboxFile {
+	url: UrlBuf,
+}
 
 impl AsyncRead for VinboxFile {
 	fn poll_read(
@@ -60,7 +65,7 @@ impl AsyncSeek for VinboxFile {
 }
 
 impl AsUrl for VinboxFile {
-	fn as_url(&self) -> Url<'_> { Url::regular("/") }
+	fn as_url(&self) -> Url<'_> { self.url.as_url() }
 }
 
 impl UrlLike for VinboxFile {}
@@ -88,11 +93,11 @@ impl FileBuilder for VinboxDemand {
 
 	fn create_new(&mut self, _create_new: bool) -> &mut Self { self }
 
-	async fn open<U>(&self, _url: U) -> io::Result<Self::File>
+	async fn open<U>(&self, url: U) -> io::Result<Self::File>
 	where
 		U: AsUrl,
 	{
-		Ok(VinboxFile)
+		Ok(VinboxFile { url: UrlBuf::from(url.as_url()) })
 	}
 
 	fn read(&mut self, _read: bool) -> &mut Self { self }
@@ -106,28 +111,27 @@ impl FileBuilder for VinboxDemand {
 /// Wraps `vinbox_fs::list_entries` results.
 #[derive(Debug)]
 pub struct VinboxReadDir {
+	parent:  String,
 	entries: Vec<vinbox_fs::EntryInfo>,
 	index:   usize,
 }
 
 impl VinboxReadDir {
-	pub fn new(entries: Vec<vinbox_fs::EntryInfo>) -> Self {
-		Self { entries, index: 0 }
+	pub fn new(parent: String, entries: Vec<vinbox_fs::EntryInfo>) -> Self {
+		Self { parent, entries, index: 0 }
 	}
 }
 
-impl crate::engine::DirReader for VinboxReadDir {
+impl DirReader for VinboxReadDir {
 	type Entry = VinboxDirEntry;
 
-	fn next(&mut self) -> impl std::future::Future<Output = io::Result<Option<Self::Entry>>> + '_ {
-		async move {
-			if self.index < self.entries.len() {
-				let entry = self.entries[self.index].clone();
-				self.index += 1;
-				Ok(Some(VinboxDirEntry::new(entry)))
-			} else {
-				Ok(None)
-			}
+	async fn next(&mut self) -> io::Result<Option<Self::Entry>> {
+		if self.index < self.entries.len() {
+			let entry = self.entries[self.index].clone();
+			self.index += 1;
+			Ok(Some(VinboxDirEntry::new(self.parent.clone(), entry)))
+		} else {
+			Ok(None)
 		}
 	}
 }
@@ -135,52 +139,52 @@ impl crate::engine::DirReader for VinboxReadDir {
 /// Directory entry for Vinbox engine.
 #[derive(Debug, Clone)]
 pub struct VinboxDirEntry {
-	info: vinbox_fs::EntryInfo,
+	parent: String,
+	info:   vinbox_fs::EntryInfo,
 }
 
 impl VinboxDirEntry {
-	pub fn new(info: vinbox_fs::EntryInfo) -> Self { Self { info } }
+	pub fn new(parent: String, info: vinbox_fs::EntryInfo) -> Self {
+		Self { parent, info }
+	}
+
+	fn virtual_path(&self) -> String {
+		if self.parent.ends_with('/') {
+			format!("{}{name}", self.parent, name = self.info.name)
+		} else {
+			format!("{}/{name}", self.parent, name = self.info.name)
+		}
+	}
 }
 
-impl crate::engine::FileHolder for VinboxDirEntry {
-	fn file(&self) -> impl std::future::Future<Output = io::Result<crate::file::File>> + '_ {
-		async move {
-			let url = UrlBuf::from(PathBuf::from(self.info.name.clone()));
-			Ok(crate::file::File::from_dummy(url, Some(StatType::File)))
-		}
+impl FileHolder for VinboxDirEntry {
+	async fn file(&self) -> io::Result<File> {
+		let lstat = self.lstat().await?;
+		let url = self.url();
+		Ok(File { url: url.clone(), stat: lstat.clone(), extra: FileExtra::new(lstat, None, None) })
 	}
 
-	fn file_type(&self) -> impl std::future::Future<Output = io::Result<crate::stat::StatType>> + '_ {
-		async move {
-			Ok(match self.info.kind {
-				EntryKind::Directory => StatType::Dir,
-				EntryKind::File => StatType::File,
-			})
-		}
+	async fn file_type(&self) -> io::Result<StatType> {
+		Ok(match self.info.kind {
+			EntryKind::Directory => StatType::Dir,
+			EntryKind::File => StatType::File,
+		})
 	}
 
-	fn lstat(&self) -> impl std::future::Future<Output = io::Result<Stat>> + '_ {
-		async move {
-			let r#type = match self.info.kind {
-				EntryKind::Directory => StatType::Dir,
-				EntryKind::File => StatType::File,
-			};
-			let path = PathBuf::from(self.info.name.clone());
-			Ok(Stat::from_dummy(path, Some(r#type)))
-		}
+	async fn lstat(&self) -> io::Result<Stat> {
+		let r#type = match self.info.kind {
+			EntryKind::Directory => StatType::Dir,
+			EntryKind::File => StatType::File,
+		};
+		let path = PathBuf::from(self.virtual_path());
+		Ok(Stat::from_dummy(path, Some(r#type)))
 	}
 
-	fn name(&self) -> manfil_shared::strand::StrandCow<'_> {
-		manfil_shared::strand::StrandCow::Owned(manfil_shared::strand::StrandBuf::from(self.info.name.clone()))
-	}
+	fn name(&self) -> StrandCow<'_> { StrandCow::Owned(StrandBuf::from(self.info.name.clone())) }
 
-	fn path(&self) -> PathBufDyn {
-		PathBufDyn::from(PathBuf::from(self.info.name.clone()))
-	}
+	fn path(&self) -> PathBufDyn { PathBufDyn::from(PathBuf::from(self.virtual_path())) }
 
-	fn url(&self) -> UrlBuf {
-		UrlBuf::from(PathBuf::from(self.info.name.clone()))
-	}
+	fn url(&self) -> UrlBuf { UrlBuf::from(PathBuf::from(self.virtual_path())) }
 }
 
 #[derive(Clone)]
@@ -218,12 +222,20 @@ impl<'a> Engine for Vinbox<'a> {
 		Ok(self.url.to_owned())
 	}
 
-	async fn copy_from(&self, _from: Url<'_>, _attrs: Attrs, _replace: bool) -> io::Result<Transit> {
-		Ok(Transit::unsupported())
+	async fn copy_from(&self, from: Url<'_>, _attrs: Attrs, _replace: bool) -> io::Result<Transit> {
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		let source = extract_virtual_path(from);
+		fs.copy_entries(&source, &self.virtual_path).await
+			.map_err(|e| io::Error::other(format!("Gagal menyalin: {e}")))?;
+		Ok(Transit::completed())
 	}
 
-	async fn copy_to(&self, _to: Url<'_>, _attrs: Attrs, _replace: bool) -> io::Result<Transit> {
-		Ok(Transit::unsupported())
+	async fn copy_to(&self, to: Url<'_>, _attrs: Attrs, _replace: bool) -> io::Result<Transit> {
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		let target = extract_virtual_path(to.as_url());
+		fs.copy_entries(&self.virtual_path, &target).await
+			.map_err(|e| io::Error::other(format!("Gagal menyalin: {e}")))?;
+		Ok(Transit::completed())
 	}
 
 	async fn create_dir(&self) -> io::Result<()> {
@@ -232,18 +244,18 @@ impl<'a> Engine for Vinbox<'a> {
 			.map_err(|e| io::Error::other(format!("Gagal membuat direktori: {e}")))
 	}
 
-	async fn create_dir_all(&self) -> io::Result<()> {
-		self.create_dir().await
-	}
-
 	async fn create_file(&self) -> io::Result<Self::File> {
 		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
 		fs.create_entry(&self.virtual_path, EntryKind::File).await
 			.map_err(|e| io::Error::other(format!("Gagal membuat file: {e}")))?;
-		Ok(VinboxFile)
+		Ok(VinboxFile { url: UrlBuf::from(PathBuf::from(self.virtual_path.clone())) })
 	}
 
 	async fn create_file_new(&self) -> io::Result<Self::File> {
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		if fs.get_entry_info(&self.virtual_path).await.is_ok() {
+			return Err(io::Error::new(io::ErrorKind::AlreadyExists, "File sudah ada"));
+		}
 		self.create_file().await
 	}
 
@@ -266,12 +278,20 @@ impl<'a> Engine for Vinbox<'a> {
 		Ok(Stat::from_dummy(path, Some(r#type)))
 	}
 
-	async fn move_from(&self, _from: Url<'_>, _attrs: Attrs, _follow: bool) -> io::Result<Transit> {
-		Ok(Transit::unsupported())
+	async fn move_from(&self, from: Url<'_>, _attrs: Attrs, _follow: bool) -> io::Result<Transit> {
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		let source = extract_virtual_path(from);
+		fs.paste_entries(&source, &self.virtual_path).await
+			.map_err(|e| io::Error::other(format!("Gagal memindahkan: {e}")))?;
+		Ok(Transit::completed())
 	}
 
-	async fn move_to(&self, _to: Url<'_>, _attrs: Attrs, _follow: bool) -> io::Result<Transit> {
-		Ok(Transit::unsupported())
+	async fn move_to(&self, to: Url<'_>, _attrs: Attrs, _follow: bool) -> io::Result<Transit> {
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		let target = extract_virtual_path(to.as_url());
+		fs.paste_entries(&self.virtual_path, &target).await
+			.map_err(|e| io::Error::other(format!("Gagal memindahkan: {e}")))?;
+		Ok(Transit::completed())
 	}
 
 	async fn new<'b>(url: Url<'b>) -> io::Result<Self::Me<'b>> {
@@ -287,7 +307,7 @@ impl<'a> Engine for Vinbox<'a> {
 		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
 		let entries = fs.list_entries(&self.virtual_path).await
 			.map_err(|e| io::Error::other(format!("Gagal membaca direktori: {e}")))?;
-		Ok(VinboxReadDir::new(entries))
+		Ok(VinboxReadDir::new(self.virtual_path.clone(), entries))
 	}
 
 	async fn read_link(&self) -> io::Result<PathBufDyn> {
@@ -300,8 +320,20 @@ impl<'a> Engine for Vinbox<'a> {
 			.map_err(|e| io::Error::other(format!("Gagal menghapus direktori: {e}")))
 	}
 
-	async fn remove_dir_all(&self) -> io::Result<crate::remover::Removal> {
-		Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung remove_dir_all"))
+	async fn remove_dir_all(&self) -> io::Result<Removal> {
+		let path = self.virtual_path.clone();
+		let (tx, rx) = mpsc::channel(1);
+		let handle = tokio::spawn(async move {
+			let result = async {
+				let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+				fs.remove_entries(&path).await.map(|_| Delta::from(1))
+			}
+			.await;
+			let _ = tx
+				.send(result.map_err(|e| io::Error::other(format!("Gagal menghapus direktori: {e}"))))
+				.await;
+		});
+		Ok(Removal::new(rx, handle))
 	}
 
 	async fn remove_file(&self) -> io::Result<()> {
@@ -310,11 +342,15 @@ impl<'a> Engine for Vinbox<'a> {
 			.map_err(|e| io::Error::other(format!("Gagal menghapus file: {e}")))
 	}
 
-	async fn rename<U>(&self, _to: U) -> io::Result<UrlBuf>
+	async fn rename<U>(&self, to: U) -> io::Result<UrlBuf>
 	where
 		U: AsUrl,
 	{
-		Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung rename"))
+		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
+		let target = extract_virtual_path(to.as_url());
+		fs.rename_entry(&self.virtual_path, &target).await
+			.map_err(|e| io::Error::other(format!("Gagal mengganti nama: {e}")))?;
+		Ok(UrlBuf::from(PathBuf::from(target)))
 	}
 
 	async fn same_entry(&self, _other: Url<'_>) -> io::Result<Sameness> {
@@ -326,7 +362,7 @@ impl<'a> Engine for Vinbox<'a> {
 	}
 
 	async fn set_attrs(&self, _attrs: Attrs) -> io::Result<()> {
-		Ok(())
+		Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung perubahan atribut"))
 	}
 
 	async fn stat(&self) -> io::Result<Stat> {
@@ -348,9 +384,7 @@ impl<'a> Engine for Vinbox<'a> {
 	}
 
 	async fn trash(&self) -> io::Result<()> {
-		let fs = VINBOX_FS.get().ok_or_else(|| io::Error::other("VinboxFs belum diinisialisasi"))?;
-		fs.remove_entries(&self.virtual_path).await
-			.map_err(|e| io::Error::other(format!("Gagal memindahkan ke tong sampah: {e}")))
+		Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung tong sampah"))
 	}
 
 	async fn write<C>(&self, _contents: C) -> io::Result<()>

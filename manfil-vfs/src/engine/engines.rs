@@ -7,6 +7,7 @@ pub(super) enum Engines<'a> {
 	Local(manfil_fs::engine::local::Local<'a>),
 	Lua(super::lua::Lua<'a>),
 	Sftp(super::sftp::Sftp<'a>),
+	Vinbox(manfil_fs::engine::vinbox::Vinbox<'a>),
 }
 
 impl AsUrl for Engines<'_> {
@@ -15,6 +16,7 @@ impl AsUrl for Engines<'_> {
 			Self::Local(p) => p.as_url(),
 			Self::Lua(p) => p.as_url(),
 			Self::Sftp(p) => p.as_url(),
+			Self::Vinbox(p) => p.as_url(),
 		}
 	}
 }
@@ -35,6 +37,7 @@ impl<'a> Engine for Engines<'a> {
 			Self::Local(p) => p.capabilities().await,
 			Self::Lua(p) => p.capabilities().await,
 			Self::Sftp(p) => p.capabilities().await,
+			Self::Vinbox(p) => p.capabilities().await,
 		}
 	}
 
@@ -52,9 +55,23 @@ impl<'a> Engine for Engines<'a> {
 
 	async fn create_dir_all(&self) -> io::Result<()> { dispatch!(self, create_dir_all) }
 
-	async fn create_file(&self) -> io::Result<Self::File> { dispatch!(self, create_file) }
+	async fn create_file(&self) -> io::Result<Self::File> {
+		match self {
+			Self::Local(p) => p.create_file().await.map(Into::into),
+			Self::Lua(p) => p.create_file().await.map(Into::into),
+			Self::Sftp(p) => p.create_file().await.map(Into::into),
+			Self::Vinbox(_) => Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung pembuatan file")),
+		}
+	}
 
-	async fn create_file_new(&self) -> io::Result<Self::File> { dispatch!(self, create_file_new) }
+	async fn create_file_new(&self) -> io::Result<Self::File> {
+		match self {
+			Self::Local(p) => p.create_file_new().await.map(Into::into),
+			Self::Lua(p) => p.create_file_new().await.map(Into::into),
+			Self::Sftp(p) => p.create_file_new().await.map(Into::into),
+			Self::Vinbox(_) => Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung pembuatan file baru")),
+		}
+	}
 
 	async fn domains(&self) -> io::Result<Vec<Domain<'static>>> { dispatch!(self, domains) }
 
@@ -81,6 +98,9 @@ impl<'a> Engine for Engines<'a> {
 		use manfil_shared::auth::AuthKind as K;
 
 		Ok(match url.kind() {
+			K::Regular if manfil_fs::engine::vinbox::Vinbox::is_virtual_url(&url) => {
+				Self::Me::Vinbox(manfil_fs::engine::vinbox::Vinbox::new(url).await?)
+			}
 			K::Regular => Self::Me::Local(manfil_fs::engine::local::Local::new(url).await?),
 			K::Sftp => Self::Me::Sftp(super::sftp::Sftp::new(url).await?),
 			K::Mount | K::Hub | K::Scope | K::View => Self::Me::Lua(super::lua::Lua::new(url).await?),
@@ -103,6 +123,7 @@ impl<'a> Engine for Engines<'a> {
 			Self::Lua(p) if p.handles(|c| c.revalidate).await? => p.revalidate(file).await,
 			Self::Lua(p) => physical!(p, revalidate, File { url: file.url.into_physical(), ..file }),
 			Self::Sftp(p) => p.revalidate(file).await,
+			Self::Vinbox(p) => p.revalidate(file).await,
 		}
 	}
 
@@ -153,6 +174,11 @@ impl<'a> Engine for Engines<'a> {
 	where
 		B: AsRef<[u8]>,
 	{
-		dispatch!(self, write, contents)
+		match self {
+			Self::Local(p) => p.write(contents).await,
+			Self::Lua(p) => p.write(contents).await,
+			Self::Sftp(p) => p.write(contents).await,
+			Self::Vinbox(_) => Err(io::Error::new(io::ErrorKind::Unsupported, "Vinbox tidak mendukung penulisan file")),
+		}
 	}
 }

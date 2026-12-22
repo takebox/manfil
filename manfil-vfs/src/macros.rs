@@ -4,6 +4,7 @@ macro_rules! physical {
 			$crate::engine::Engines::Local(p) => p.$method($($arg),*).await.map(Into::into),
 			$crate::engine::Engines::Lua(p) => p.$method($($arg),*).await.map(Into::into),
 			$crate::engine::Engines::Sftp(p) => p.$method($($arg),*).await.map(Into::into),
+			$crate::engine::Engines::Vinbox(p) => p.$method($($arg),*).await.map(Into::into),
 		}
 	};
 }
@@ -17,6 +18,7 @@ macro_rules! dispatch {
 			$crate::engine::Engines::Lua(p) if p.handles(capability!($method)).await? => p.$method($($arg),*).await.map(Into::into),
 			$crate::engine::Engines::Lua(p) => physical!(p, $method $(, $arg)*),
 			$crate::engine::Engines::Sftp(p) => p.$method($($arg),*).await.map(Into::into),
+			$crate::engine::Engines::Vinbox(p) => p.$method($($arg),*).await.map(Into::into),
 		}}
 	};
 }

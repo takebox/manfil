@@ -1,14 +1,23 @@
 use std::io;
 
-use mlua::{UserData, UserDataFields, UserDataMethods};
-use manfil_fs::{engine::FileHolder, file::File, stat::{Stat, StatType}};
-use manfil_shared::{path::PathBufDyn, strand::{StrandCow, StrandLike}, url::UrlBuf};
+use manfil_fs::{
+	engine::FileHolder,
+	file::File,
+	stat::{Stat, StatType},
+};
+use manfil_shared::{
+	path::PathBufDyn,
+	strand::{StrandCow, StrandLike},
+	url::UrlBuf,
+};
 use manfil_shim::{fs::Error, mlua::UserDataFieldsExt};
+use mlua::{UserData, UserDataFields, UserDataMethods};
 
 pub enum DirEntry {
 	Local(manfil_fs::engine::local::DirEntry),
 	Lua(super::lua::DirEntry),
 	Sftp(super::sftp::DirEntry),
+	Vinbox(manfil_fs::engine::vinbox::VinboxDirEntry),
 }
 
 impl FileHolder for DirEntry {
@@ -17,6 +26,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.file().await,
 			Self::Lua(dent) => dent.file().await,
 			Self::Sftp(dent) => dent.file().await,
+			Self::Vinbox(dent) => dent.file().await,
 		}
 	}
 
@@ -25,6 +35,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.file_type().await,
 			Self::Lua(dent) => dent.file_type().await,
 			Self::Sftp(dent) => dent.file_type().await,
+			Self::Vinbox(dent) => dent.file_type().await,
 		}
 	}
 
@@ -33,6 +44,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.lstat().await,
 			Self::Lua(dent) => dent.lstat().await,
 			Self::Sftp(dent) => dent.lstat().await,
+			Self::Vinbox(dent) => dent.lstat().await,
 		}
 	}
 
@@ -41,6 +53,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.name(),
 			Self::Lua(dent) => dent.name(),
 			Self::Sftp(dent) => dent.name(),
+			Self::Vinbox(dent) => dent.name(),
 		}
 	}
 
@@ -49,6 +62,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.path(),
 			Self::Lua(dent) => dent.path(),
 			Self::Sftp(dent) => dent.path(),
+			Self::Vinbox(dent) => dent.path(),
 		}
 	}
 
@@ -57,6 +71,7 @@ impl FileHolder for DirEntry {
 			Self::Local(dent) => dent.url(),
 			Self::Lua(dent) => dent.url(),
 			Self::Sftp(dent) => dent.url(),
+			Self::Vinbox(dent) => dent.url(),
 		}
 	}
 }

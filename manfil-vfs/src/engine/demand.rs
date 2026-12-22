@@ -1,9 +1,12 @@
 use std::io;
 
-use mlua::{AnyUserData, UserData, UserDataMethods};
 use manfil_fs::engine::{Attrs, Engine, FileBuilder};
-use manfil_shared::{auth::AuthKind, url::{AsUrl, UrlRef}};
+use manfil_shared::{
+	auth::AuthKind,
+	url::{AsUrl, UrlRef},
+};
 use manfil_shim::fs::Error;
+use mlua::{AnyUserData, UserData, UserDataMethods};
 
 #[derive(Clone, Copy, Default)]
 pub struct Demand(manfil_fs::engine::Demand);
@@ -39,6 +42,13 @@ impl FileBuilder for Demand {
 		U: AsUrl,
 	{
 		let url = url.as_url();
+		if manfil_fs::engine::vinbox::Vinbox::is_virtual_url(&url) {
+			return Err(io::Error::new(
+				io::ErrorKind::Unsupported,
+				"Vinbox tidak mendukung operasi byte file",
+			));
+		}
+
 		if url.is_view() && super::lua::Lua::new(url).await?.handles(|c| c.open).await? {
 			return Ok(self.0.build::<super::lua::Demand>().open(url).await?.into());
 		}
